@@ -1,0 +1,20 @@
+name: Cinema Pro Audit CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+jobs:
+  audit:
+    name: UserScripts & Core Verification Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Run Full Verification Harness
+        run: node run_audit.js
